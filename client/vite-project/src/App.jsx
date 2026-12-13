@@ -16,13 +16,13 @@ function App() {
       setMessage("");
 
       const response = await fetch(
-        "http://localhost:5000/api/tasks/command",
+        "http://localhost:5000/api/v1/prompt",
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json"
           },
-          body: JSON.stringify({ command })
+          body: JSON.stringify({ prompt:command })
         }
       );
 

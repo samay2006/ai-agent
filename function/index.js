@@ -1,26 +1,18 @@
 const express = require("express");
 const pool = require("./config/db");
+const cors = require("cors");
+
 require("dotenv").config();
 const app = express();
-
 app.use(express.json());
+app.use(cors({
+    origin: "http://localhost:5173",
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    credentials: true
+}));
+const agentRouters=require("./router/agentRoutes")
 
-app.get("/users", async (req, res) => {
-    try {
-        const result = await pool.query("SELECT * FROM users");
-
-        res.json({
-            success: true,
-            data: result.rows
-        });
-
-    } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: error.message
-        });
-    }
-});
+app.use("/api/v1/",agentRouters)
 
 app.listen(5000, () => {
     console.log("Server running on port 5000");

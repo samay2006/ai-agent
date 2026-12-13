@@ -1,6 +1,11 @@
 const { Pool } = require("pg");
-require("dotenv").config();
+const dotenv = require("dotenv");
+const path = require("path");
 
+// Load .env from function folder
+dotenv.config({
+    path: path.resolve(__dirname, "../.env")
+});
 const pool = new Pool({
     host: process.env.DB_HOST,
     port: process.env.DB_PORT,
