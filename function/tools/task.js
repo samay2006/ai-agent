@@ -1,7 +1,7 @@
 
 const { createAgent, tool } = require("langchain");
 const z = require("zod");
-const { createTask, getTasks, updateTask, deleteTask, getTaskById } = require("../controller/task");
+const { createTask, getTasks, updateTask, deleteTask, getTaskById } = require("../service/taskService");
 const path = require("path");
 
 require("dotenv").config({
